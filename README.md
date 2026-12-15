@@ -203,35 +203,24 @@ Python · pyserial · threading · C++ / Arduino · RoboDK API · SolidWorks
 
 https://drive.google.com/drive/folders/1EyuNtq7RZq964N6GeBAfjuCYEUS0A0SB?usp=drive_link
 
-# Mini Projects:
-## JumpMan Game 🕹️ - OLED Arduino Runner Game
-Side-scroller game that is interactive and retro, developed, programmed and rendered with the U8g2 graphics library to the 0.96" SSD1306 OLED display for the Arduino Uno microcontroller. Features include real time obstacle generation, custom state driven character animation, collision detection, interrupt controlled user input and real time score tracking.
+## 🧩 Mini Projects
 
-## Technical Overview
-Programming: C/C++
+### 🕹️ JumpMan: Arduino OLED Runner Game
+A retro side-scrolling runner game on an Arduino Uno with a 0.96" SSD1306 OLED (128×64), drawn with the U8g2 library.
 
-Display Interfacing: 0.96" I2C Monochrome OLED (128x64 resolution, SSD1306 controller) with U8g2lib library
+- **Input:** button on a hardware interrupt (INT0, pin 2) for low-latency jumps
+- **Game loop:** randomly generated obstacles scrolled through a terrain array, a multi-stage jump, bounding-box collision detection and a live score
+- **Rendering:** full-frame buffer redrawn every tick with `sendBuffer()`
 
-Input Management: Hardware Interrupt (INT0 / Pin 2) falling edge, low latency jump detection with debouncing function.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ec1cd2e2-a779-40d9-993d-3727bcf9dfea" width="30%">
+  <img src="https://github.com/user-attachments/assets/6e00d009-890b-42db-b7be-5911bb40eb8e" width="30%">
+  <img src="https://github.com/user-attachments/assets/0ccfaab2-d369-4640-853c-3afdb68f8729" width="30%">
+</p>
 
-## Game Engine Mechanics:
+<details>
+<summary><b>💻 Code (click to expand)</b></summary>
 
-This is a procedural terrain generator which runs on real-time by shifting the arrays.
-
-A number of states have given a parabolic jump trajectory physics.
-
-Real-time bounding-box collision detection and avoidance.
-
-All rendering is double buffered by default and uses a standard sendBuffer()
-
-
-https://drive.google.com/drive/folders/1ceytcDmY1UAn5KLfDPXkrkF4eAEmAagk?usp=drive_link
-<img width="800" height="618" alt="Screenshot 2025-06-30 at 12 08 52 PM" src="https://github.com/user-attachments/assets/ec1cd2e2-a779-40d9-993d-3727bcf9dfea" />
-<img width="592" height="355" alt="Arduino-Wiring-for-Connecting-SPI-OLED-Display-Module" src="https://github.com/user-attachments/assets/6e00d009-890b-42db-b7be-5911bb40eb8e" />
-<img width="452" height="339" alt="Screenshot 2026-09-10 at 10 20 14 am" src="https://github.com/user-attachments/assets/0ccfaab2-d369-4640-853c-3afdb68f8729" />
-
-
-## THE CODE: USING OLED
 ```cpp
 #include <U8g2lib.h>
 #include <Wire.h>
@@ -369,68 +358,44 @@ void loop() {
 }
 
 ```
+</details>
 
-# motion sensor self-moving shopping carts
-A self-moving shopping cart motion sensor is plausible, with advanced sensors, motors, and
-Arduino, transforming the retail experiences. These cutting-edge carts relieve customers of the
-strain of pushing bulky trolleys and manoeuvring through busy aisles by self-navigating through
-retail aisles. This allows customers to browse the store hands-free and effortlessly.
-These self-moving carts empowers people with restricted mobility to move around the
-store more easily and freely by doing away with the need to manually push a cart. Personalized
-shopping experiences are made possible by the integration of cutting-edge technology like a
-ultrasonic sensors.
-All things considered, the introduction of self-moving shopping carts is a innovated
-technological development that will enhance the consumer experience. These cutting-edge carts
-have the potential to completely change how we buy and engage with retail sectors by offering a
-smooth, practical, and customized shopping experience.
+📁 [Photos & video](https://drive.google.com/drive/folders/1ceytcDmY1UAn5KLfDPXkrkF4eAEmAagk?usp=drive_link)
 
-## schematic diagram
-<img width="1088" height="842" alt="Screenshot 2026-09-10 at 1 46 21 pm" src="https://github.com/user-attachments/assets/b50a34a4-0503-4c25-b0f5-e11d8ca00875" />
+---
 
-https://drive.google.com/drive/folders/1vMEcKopv4xDqmv40k_ApJpQxSIRGCSjE?usp=sharing
+### 🛒 Self-Moving Shopping Cart
+An Arduino cart that follows the shopper using ultrasonic sensors and DC motors, so people (especially those with limited mobility) can shop hands-free.
 
+- **Sensing:** [number] ultrasonic sensors to measure distance to the shopper and detect obstacles
+- **Motion:** [motor driver, e.g. L298N] driving [2/4] DC motors; the cart keeps a set following distance and stops when something is too close
+- **Result:** [what it could do in the demo, e.g. followed a person down a corridor at ~X m distance]
 
-# Raspberry Pi & Edge IoT Automation Lab
-A one-board computing lab for embedded Linux automation, GPIO control of hardware, integration with the cloud and cross-platform telemetry for the game engine. This project showcases the full application of edge computing, including automatic OS configuration, real-time hardware interfacing; cloud data deployment, and the real-time serial integration with 3D game engines.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b50a34a4-0503-4c25-b0f5-e11d8ca00875" width="60%">
+</p>
 
-## 1. Technical Overview
-For interfacing analog sensor suite, Raspberry Pi 4 / 3B+, Arduino Uno / ESP32, camera module (CSI/USB), PIR motion sensors and LEDs are required.
+📁 [Photos & video](https://drive.google.com/drive/folders/1vMEcKopv4xDqmv40k_ApJpQxSIRGCSjE?usp=sharing)
 
-Operating System & Scripting: Raspberry Pi OS (headless setup with automatic scripts in Bash/Python), SSH remote management.
+---
 
-Backend & Web Infrastructure: Python 3, RPi.GPIO / gpiozero, Flask web framework, Open Source Computer Vision (OpenCV).
+### 🍓 Raspberry Pi & Edge IoT Automation Lab
+[A hands-on lab / workshop series I designed and taught], covering embedded Linux, hardware control and IoT on the Raspberry Pi.
 
-Cloud & IoT Integration: AWS IoT Core (MQTT over TLS) and ThingSpeak REST API for sensor telemetry.
+| Module | What it covers |
+|---|---|
+| Headless setup | Automated Raspberry Pi OS setup with Bash/Python: I2C/SPI, static IP, secure SSH |
+| GPIO control | LEDs, PWM and input reading with RPi.GPIO / gpiozero |
+| Edge web server | Flask dashboard to monitor and switch devices over the local network |
+| Security camera | Pi Camera + OpenCV motion detection, event logging and live stream in Flask |
+| Cloud IoT | Sensor data to ThingSpeak (REST) and AWS IoT Core (MQTT over TLS) |
+| Physical → game bridge | Arduino/Pi sensors mapped to game variables over serial (pySerial) in Unity |
+| Diagnostics & scaling | CPU, memory and thermal logging; path to Docker-based edge deployment |
 
-Game Engine Telemetry: Real-time serial interface (pySerial / C scripts) and bridging Arduino/Raspberry Pi physical sensors right into the gameplay of the Game Engines: Unity / Unreal.
+<details>
+<summary><b>💻 Example: Flask LED controller (click to expand)</b></summary>
 
-In addition to the key modules, there are also practical activities.
-Installing an OS automatically and using a headless OS.
-Automated set-up of environment with Python and Shell programming. Sets system parameters, activates I2C/SPI interfaces, sets up static IP routing and sets up secure headless SSH connections without external peripherals.
-
-## 2. GPIO Hardware Control.
-Low-level (hardware) interfacing with python. Includes pulse-width modulation (PWM) and digital output control for LEDs and input reading of a state, and real-time signal timing through the Raspberry Pi GPIO headers.
-
-## 3. Deployment to Edge Web Server.
-A light-weight Flask web app right on the Raspberry Pi. Offers a browser-based user interface to monitor, switch and control physical devices remotely within local network.
-
-## 4. A security camera system using the number π.4. Pi-based Security Camera System.
-An edge surveillance system using Pi Camera Module and Python. Uses motion detection algorithms to record video streams, log events, and automatically send live video stream via Flask web interface.
-
-## 5. Data Visualization using Grafana & AWS/Elasticstack Integration
-Integration of IoT cloud with MQTT and HTTPS protocols. Pushes physical sensor metrics to ThingSpeak for real-time data visualization and pushes the encrypted states of the devices to AWS IoT Core for scalable cloud processing.
-
-## 6. 3D Pipeline Building (Blender / 3D Max)
-Physical to Virtual-I/O bridge connecting external microcontroller sensors with 3D game environments. Physical inputs (such as motion sensors, potentiometers, switches) are mapped to variables within the game, allowing for hardware-based interaction in the game within realtime, for example by using these features to control variables inside the game.
-
-## 7. The three-part series concludes with a look at debugging, scalability and market trends.
-System Diagnostics: System loggers for CPU performance, memory usage, thermal throttling and hardware interrupt handling.
-
-Scalability Path: Move from a prototype board into field-deployed edge nodes through container based (Docker) deployment and centralized device management.
-
-Industry context: Covers real-world developments in Edge AI, Industrial IoT/IIoT, smart home automation and hybrid physical-digital experiences/phygital/simulators.
-
-```cpp
+```python
 from flask import Flask, render_template_string, request
 import RPi.GPIO as GPIO
 
@@ -481,26 +446,24 @@ if __name__ == "__main__":
     finally:
         GPIO.cleanup()
 ```
-# SIMON SAYS 💻 - GAMING EVENT - Arduino Memory & Audio Pattern Game
-## Technical Architecture
-Microcontroller Platform: Arduino Uno R3 (ATmega328P)
+</details>
 
-Input Architecture: 4x Momentary Push Buttons configured with internal pull-up resistors (INPUT_PULLUP), software non-blocking debouncing, and release-wait state machines.
+---
 
-Output Architecture: 4x Colored LEDs driven via digital outputs with current-limiting resistors; 1x Piezo Speaker generating square wave musical tones via standard frequency modulation (tone()).
+### 🎵 Simon Says: Arduino Memory & Sound Game
+*Built for a gaming event.* The classic memory game on an Arduino Uno: repeat a growing pattern of lights and tones.
 
-Randomization: Floating pin analog noise sampling (analogRead(A0)) to seed the pseudo-random generator, ensuring unique sequence generation upon every power cycle.
+- **Hardware:** 4 buttons (internal pull-ups), 4 LEDs, piezo speaker with a note per colour (G3, A3, B3, C4)
+- **Game engine:** a random step is added every round, up to 100 levels; random seed from analog noise on A0 so every game is different
+- **Input handling:** debouncing, wait-for-release, and a 5-second timeout per press using `millis()`
+- **Game over:** failure melody with all LEDs flashing, final level logged over Serial, auto-restart
 
-Timing & Timeout: Non-blocking 5000ms user input window using millis() timing loops to handle inactivity timeouts.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/755c77fd-e1b2-43dd-99ad-a9724838305b" width="60%">
+</p>
 
-## Core Features & Mechanics1. 
-Audio-Visual Sequence PlaybackEach button and LED is tied to a specific musical note frequency ($G_3$, $A_3$, $B_3$, and $C_4$). 
-
-1. When the sequence advances, the controller flashes the associated LED while concurrently outputting the corresponding tone through the piezo buzzer.
-
-2. Progressive Pattern EngineUpon successfully completing a sequence round, the game appends a new random step (0 to 3) to the sequence array, scaling up to a maximum length of 100 levels.
-  
-3. Failure State & Timeout RecoveryIf an incorrect button is pressed or if the 5-second input timeout elapses, the controller triggers a dedicated failure melody (flashing all LEDs in unison), logs the final level reached to Serial Monitor at 9600 baud, and resets back to Level 1.
+<details>
+<summary><b>💻 Code (click to expand)</b></summary>
 
 ```cpp
 // ===== MUSICAL NOTE DEFINITIONS =====
@@ -678,27 +641,37 @@ void gameWin() {
   gameActive = true;
 }
 ```
+</details>
 
-<img width="1312" height="741" alt="Screenshot 2025-07-03 at 10 51 57 AM" src="https://github.com/user-attachments/assets/755c77fd-e1b2-43dd-99ad-a9724838305b" />
+📁 [Photos & video](https://drive.google.com/drive/folders/12FowygUPu44nWeBRfpdcKDznqO_vq1hH?usp=drive_link)
 
-https://drive.google.com/drive/folders/12FowygUPu44nWeBRfpdcKDznqO_vq1hH?usp=drive_link
+---
 
-# SMALL DEMOS AND PROPOSALS
-## EGA WEBSITE ENHANCEMENTS
-Managed and delivered various STEM-based initiatives in the UAE, including AI, robotics, sustainability and entrepreneurship; managed scope, timelines and stakeholder engagement from planning to execution.
+## 💡 Demos & Proposals
 
-Concurrently coordinated end-to-end project life cycles for multiple projects, apply structured project management practices for on-time delivery and quality through the technical and educational programs
+### 🌐 EGA Website Enhancements (Edutech)
+Prototype improvements for EGA's STEM programme website, delivered as Technical Project Manager at Edutech.
 
-https://drive.google.com/drive/folders/1VXCQt6_N0C5eDBFyvMH5nesWOBRlNz6n?usp=drive_link
-<img width="400" height="393" alt="final website improvemnets prototype" src="https://github.com/user-attachments/assets/d9077899-066c-4c68-8192-775c08e2bf4d" />
-<img width="400" height="325" alt="final prototype" src="https://github.com/user-attachments/assets/3cde7fb6-6a30-4596-9784-54def105013c" />
+- [What you improved, e.g. redesigned the programme page layout, made registration easier, improved mobile view]
+- [Who used it / result, e.g. presented to EGA's team, adopted for the 2026 programme]
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d9077899-066c-4c68-8192-775c08e2bf4d" width="45%">
+  <img src="https://github.com/user-attachments/assets/3cde7fb6-6a30-4596-9784-54def105013c" width="45%">
+</p>
 
-# HIT (Hybrid Intersection Technology) — RTA Mobility Innovation Challenge
+📁 [Prototype files](https://drive.google.com/drive/folders/1VXCQt6_N0C5eDBFyvMH5nesWOBRlNz6n?usp=drive_link)
 
-HIT introduces a new decentralized AI Edge Mesh layer on top of Dubai's current traffic signals network that reduces emergency delays, slow centralized responses, snake-effect congestion and wasted green time. Each of the smart edge boxes was equipped with a camera, speed sensor, AI processor, Safety Kernel, mesh module and V2I receiver, which were installed on existing signal poles and communicate with each other locally in real-time while simultaneously reporting to the Central Hub for oversight. HIT is not meant to supplant RTA's SCOOT/UTC systems; it's meant to augment them, reducing the amount of data being loaded at the hub level and permitting decisions at the junction level and prioritizing emergency corridors to be made faster. The proposed location is a simulated pilot in a 3–5 junction corridor, requesting permission to do so.
+---
 
-<img width="1010" height="567" alt="PHOTO-2026-07-05-13-31-06" src="https://github.com/user-attachments/assets/5ab6e79e-f53c-4eb7-b87a-a258f121ccd1" />
+### 🚦 HIT (Hybrid Intersection Technology): RTA Mobility Innovation Challenge
+A proposal for a decentralized **AI edge mesh** on top of Dubai's existing traffic signals, to cut emergency-vehicle delays, slow central responses, "snake-effect" congestion and wasted green time.
 
+- **Edge box on each signal pole:** camera, speed sensor, AI processor, safety kernel, mesh module and V2I receiver
+- **Local decisions:** junctions talk to each other in real time and prioritise emergency corridors, while still reporting to the central hub
+- **Works with RTA's SCOOT/UTC systems** instead of replacing them, and reduces the data load on the hub
+- **Proposed pilot:** a simulated 3–5 junction corridor
 
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5ab6e79e-f53c-4eb7-b87a-a258f121ccd1" width="70%">
+</p>
