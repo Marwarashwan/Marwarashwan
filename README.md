@@ -22,8 +22,6 @@ Experience: Software programming (Python, C++, Java) | Circuit Design & Signal P
 Someone who wants to share hands-on technical skills and a deep interest in addressing real engineering problems to a team that is tackling relevant energy and automation challenges.
 
 
-
-
 ## ⚡ Case Study #1: Smart Piezoelectric Energy-Harvesting Walkway
 **From a published IEEE paper to an IoT-enabled smart city node**
 
@@ -31,6 +29,11 @@ Someone who wants to share hands-on technical skills and a deep interest in addr
 👥 Co-authored and presented with the Canadian University Dubai team
 
 Energy-harvesting floor tiles that turn footsteps into electricity for pathway lighting, upgraded after publication into a connected mechatronics system.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bd6a50da-8857-43bc-8f67-a707115b2d3e" width="55%">
+  <img src="https://github.com/user-attachments/assets/99d5a9b5-2bd9-480a-b1c3-1ba159231224" width="35%">
+</p>
 
 ### 🔬 Phase 1: Research & the AIM algorithm (published in IEEE)
 Piezo harvesters lose power when step force and walking speed change. I developed an **Adaptive Impedance Matching (AIM)** algorithm in MATLAB that keeps adjusting the load resistance (30 kΩ – 200 kΩ) to match each footstep.
@@ -81,12 +84,12 @@ After publishing, I turned the static prototype into a connected **ESP32** syste
 **Why it matters:** low-cost, modular nodes that can scale across walkways, transport hubs and parks, and let city engineers monitor foot traffic and energy remotely.
 
 **Tech:** MATLAB · ESP32 · Arduino · MQTT · Adafruit IO · Wokwi · power electronics · AutoCAD / SolidWorks
+
+🎨 [View the project poster](PASTE-VIEW-ONLY-CANVA-LINK)
+
 ---
 
-<img width="1472" height="704" alt="PHOTO-2026-01-30-17-56-35" src="https://github.com/user-attachments/assets/bd6a50da-8857-43bc-8f67-a707115b2d3e" />
-<img width="899" height="874" alt="047DC596-4FF5-4681-B9CA-C1B6E8FF6CAB_1_105_c" src="https://github.com/user-attachments/assets/99d5a9b5-2bd9-480a-b1c3-1ba159231224" />
 
-https://www.canva.com/design/DAHJHUYjjDU/Q_skyJPyaM1heRoFM90Q0w/edit
 
 
 ## 🌱 Case Study #2: GAITH — Urban Farming Robot
