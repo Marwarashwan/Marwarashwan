@@ -192,6 +192,7 @@ The script tries common serial ports (`/dev/ttyUSB0`, `COM3`…) and opens a men
 Python · pyserial · threading · C++ / Arduino · RoboDK API · SolidWorks
 
 
+## Arm Design 
 <img width="445" height="421" alt="Screenshot 2026-06-29 at 4 45 49 pm" src="https://github.com/user-attachments/assets/75271b12-b029-4c9f-b8c5-f527f250209c" />
 <img width="645" height="569" alt="Screenshot 2026-06-29 at 4 40 48 pm" src="https://github.com/user-attachments/assets/e9f3adee-a4aa-4ad1-b84e-d7c9097235cb" />
 <img width="645" height="723" alt="Screenshot 2026-06-29 at 4 40 27 pm" src="https://github.com/user-attachments/assets/a1c22eda-41d9-4e23-871f-67f2645dc908" />
