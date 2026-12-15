@@ -137,7 +137,7 @@ I designed and built the **Science Box**, an autonomous drilling and sample-coll
 
 **Tech:** Arduino · stepper / DC / servo motors · HX711 load cell · limit switches · embedded C++
 
-📁 [<img width="1120" height="837" alt="Screenshot 2025-10-06 at 3 32 34 PM" src="https://github.com/user-attachments/assets/3b8e8643-de4f-4da1-8432-7495bd5832f0" />
+<img width="1120" height="837" alt="Screenshot 2025-10-06 at 3 32 34 PM" src="https://github.com/user-attachments/assets/3b8e8643-de4f-4da1-8432-7495bd5832f0" />
 <img width="646" height="203" alt="Screenshot 2025-09-08 at 3 27 44 PM" src="https://github.com/user-attachments/assets/4e5f4ea4-e991-4e30-a178-9afed7a448b5" /> <img width="1280" height="748" alt="PHOTO-2025-09-11-23-32-19" src="https://github.com/user-attachments/assets/2d1e7f14-556e-4e44-b892-2d542322affe" />
 <img width="1280" height="1024" alt="PHOTO-2025-09-08-16-27-00" src="https://github.com/user-attachments/assets/74f2d390-ca8e-4aa8-baa2-c7093354e211" />
 
