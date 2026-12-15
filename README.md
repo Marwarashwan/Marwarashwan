@@ -22,6 +22,8 @@ Experience: Software programming (Python, C++, Java) | Circuit Design & Signal P
 Someone who wants to share hands-on technical skills and a deep interest in addressing real engineering problems to a team that is tackling relevant energy and automation challenges.
 
 
+
+
 ## ⚡ Case Study #1: Smart Piezoelectric Energy-Harvesting Walkway
 **From a published IEEE paper to an IoT-enabled smart city node**
 
@@ -79,69 +81,39 @@ After publishing, I turned the static prototype into a connected **ESP32** syste
 **Why it matters:** low-cost, modular nodes that can scale across walkways, transport hubs and parks, and let city engineers monitor foot traffic and energy remotely.
 
 **Tech:** MATLAB · ESP32 · Arduino · MQTT · Adafruit IO · Wokwi · power electronics · AutoCAD / SolidWorks
-
-
 ---
+
 <img width="1472" height="704" alt="PHOTO-2026-01-30-17-56-35" src="https://github.com/user-attachments/assets/bd6a50da-8857-43bc-8f67-a707115b2d3e" />
 <img width="899" height="874" alt="047DC596-4FF5-4681-B9CA-C1B6E8FF6CAB_1_105_c" src="https://github.com/user-attachments/assets/99d5a9b5-2bd9-480a-b1c3-1ba159231224" />
 
 https://www.canva.com/design/DAHJHUYjjDU/Q_skyJPyaM1heRoFM90Q0w/edit
 
 
+## 🌱 Case Study #2: GAITH — Urban Farming Robot
+**WRO 2025 — Future Innovators (Senior)** · Role: [technical mentor / volunteer engineer for a high-school team]
 
+Agriculture uses about 70% of the world's freshwater, and much of it is lost to inefficient irrigation. **GAITH** is a multifunctional urban farming robot that combines IoT sensors, computer vision and automation to water crops precisely, monitor soil health and support crop growth in cities.
 
+**How it works:** 💧 smart irrigation · 🌡️ soil monitoring (moisture, NPK, pH) · 🌿 crop-health detection
 
+### My contributions
+- 💡 **Concept & architecture:** proposed GAITH as an integrated farming system rather than a single-function device, and designed its **Sense → Decide → Act** control loop
+- 💻 **Edge AI & computer vision:** Python + OpenCV + TensorFlow Lite on Raspberry Pi to detect plant discoloration and compare it with soil hydration thresholds
+- ⚡ **Embedded systems:** Arduino with a 7-in-1 soil sensor and climate probes; servo-controlled valves that irrigate automatically based on water-level readings
+- ☁️ **IoT:** Flask server on the Raspberry Pi as a telemetry gateway, with MQTT data sent to a live dashboard
+- ⚙️ **Mechanical:** helped mount and test the chassis for tight urban-farm spaces; analysed power and water-delivery efficiency
+- 📑 **Documentation:** prototype iteration records, comparison matrices (weight reduction, dual-pump design) and the final Innovation Framework
+
+**Result:** [e.g. competed at WRO UAE 2025 National Finals / award]
+
+**Tech:** Python · OpenCV · TensorFlow Lite · Raspberry Pi · Arduino · Flask · MQTT
 
 
 <img width="1280" height="880" alt="WhatsApp Image 2025-08-13 at 22 41 13" src="https://github.com/user-attachments/assets/b50e7b47-43c0-4d47-9897-7f943dc0d63e" />
 <img width="1024" height="1536" alt="WhatsApp Image 2025-08-16 at 17 50 09" src="https://github.com/user-attachments/assets/794062bd-9ea8-43bb-b6cb-79331b1648a4" />
 
 
-# Case Study #2: GAITH — Grounded Automation Intelligent Technology Harvesting WRO 2025 — Future Innovators (Senior)
- 
-## The Problem: Global Water Crisis
- 
-Water is becoming the world's most precious resource. By 2030, humanity faces a projected 40% shortfall in freshwater as demand rises and climate change worsens scarcity.
- 
-Agriculture consumes 70% of global freshwater, yet up to 50% is lost through outdated irrigation — trillions of liters wasted each year. Without smarter farming systems, food security in expanding cities will be at risk worldwide.
- 
-## The Solution — GAITH
- 
-GAITH is a multifunctional urban farming robot designed to tackle water scarcity and food security challenges. It combines IoT sensors, machine learning, and automation to optimize irrigation, monitor soil health, and support efficient crop growth — making farming smarter and more sustainable in urban environments.
- 
- How It Works
- 
-- Smart Irrigation— Delivers precise water amounts, reducing waste.
-- Soil Monitoring — Tracks moisture, salinity, and nutrient levels.
-- Crop Care — Supports growth with timely watering and maintenance.
- My Contributions
- 
-I proposed the initial concept for GAITH — framing it as an integrated agricultural system rather than a single-function device — and contributed across the full technical stack:
- 
-💻 Edge AI & Computer Vision
-Designed and implemented lightweight Python scripts using OpenCV and TensorFlow Lite for edge computing on Raspberry Pi. Built a real-time crop-health monitoring pipeline that cross-references plant discoloration against soil-specific hydration thresholds, using constants pulled from a local Soil Analytics Report.
- 
-⚡️ Embedded Systems & Sensor Integration
-Set up an Arduino microcontroller system interfacing with a 7-in-1 multi-parametric soil sensor (moisture, NPK nutrients, pH) and climate probes. Configured automatic irrigation timers using servo-controlled fluid valves that respond dynamically to water level sensor readings.
- 
-⚙️ Mechanical Integration
-Collaborated with a teammate to mount and test a small-scale sub-module chassis, optimized for turning radius and ground clearance suited to restricted urban-farmland topology. Analyzed electrical power and fluid delivery efficiency to inform prototype design decisions.
- 
-☁️ Cloud Telemetry & IoT Architecture
-Set up a Flask web server on the Raspberry Pi as GAITH's telemetry gateway, and implemented secure MQTT data transfer linking hardware sensors to a real-time dashboard for predictive crop-stress analysis.
- 
-📑 System Documentation
-Supported the documentation of GAITH's development — including prototype iteration records, comparison matrices (structural weight reduction, dual-pump system transition), and the final Innovation Framework — helping keep the project's technical decisions and progress clearly recorded across iterations.
- 
-👩🏻‍💻 Architecture & Framework
-Developed the architectural flowchart for the GAITH Innovation Framework, defining a **Sense → Decide → Act** control loop — distinguishing GAITH from single-utility commercial competitors that address only one part of the farming process.
- 
-✨ Impact
- 
-- GAITH helps conserve water, reduce agricultural waste, and strengthen food security in urban environments.
-- Locally, it supports the UAE's sustainability goals and vision.
-GAITH is not just a robot — it is a step toward feeding cities sustainably in a water-scarce world.
- 
+
 
 # Case Study #3: 🔬🚀 Science Box: Automated Sample Collection for our Space Rover
 
