@@ -199,13 +199,7 @@ Python · pyserial · threading · C++ / Arduino · RoboDK API · SolidWorks
 <img width="645" height="723" alt="Screenshot 2026-06-29 at 4 39 42 pm" src="https://github.com/user-attachments/assets/4e28b538-f18c-43a6-af4d-90a9b90d0554" />
 
 
-
-
-
-
-
-
-
+👉 [Code & full write-up](https://github.com/Marwarashwan/ROVER-ARM-CODE)
 https://drive.google.com/drive/folders/1EyuNtq7RZq964N6GeBAfjuCYEUS0A0SB?usp=drive_link
 
 # Mini Projects:
