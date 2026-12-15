@@ -113,31 +113,39 @@ Agriculture uses about 70% of the world's freshwater, and much of it is lost to 
 <img width="1024" height="1536" alt="WhatsApp Image 2025-08-16 at 17 50 09" src="https://github.com/user-attachments/assets/794062bd-9ea8-43bb-b6cb-79331b1648a4" />
 
 
+## 🔬 Case Study #3: Science Box — Automated Sample Collection for a Space Rover
+**RQ Science & Technology** · Part of the space rover project, alongside the 5-DOF robotic arm
 
+I designed and built the **Science Box**, an autonomous drilling and sample-collection subsystem inspired by real planetary rover payloads.
 
-# Case Study #3: 🔬🚀 Science Box: Automated Sample Collection for our Space Rover
+<p align="center">
+  <img src="images/science-box.jpg" width="45%">
+  <img src="images/science-box-drill.jpg" width="45%">
+</p>
 
-As part of our Space Rover project (alongside a custom-built 5-DOF robotic arm), I designed and built the Science Box — an autonomous drilling and sample-collection subsystem that mimics real planetary exploration hardware.
+### ⚙️ How it works
+1. 🔩 **Positioning:** a stepper motor lowers the drill dock, with limit switches marking the exact depth boundary
+2. 🌀 **Drilling:** a DC motor spins the drill shaft down to a **30 cm** target depth
+3. 🧪 **Collection:** a servo opens the sample container's lid so material funnels into the chamber as the drill cuts through the layers
+4. ⚖️ **Weighing:** an HX711 load cell measures the sample to a target mass (e.g. **10 g**), calibrated for offset, gain drift and motor vibration
 
-How it works: 🔩 A stepper-motor-driven drill dock lowers the drill shaft toward the surface, guided by limit switches that mark the exact depth boundary. ⚙️ Once the drill reaches position, a DC motor takes over, spinning the drill shaft to bore down to a 30 cm target depth. 🧪 While drilling, a servo-actuated lid on the sample container stays open, allowing surface and sub-surface material to funnel into a dedicated collection chamber as the shaft cuts through the layers. ⚖️ The collected regolith sample is precisely measured using an HX711 load cell amplifier, calibrated to reliably capture a target mass (e.g. 10 g) even in a vibration-heavy environment — accounting for sensor offset, gain drift, and mechanical noise from the drill and drive motors.
+### 🛠️ Engineering focus
+- **Safety-first, non-blocking control:** limit switches are always checked first for an instant motor cutoff
+- **Multi-motor coordination:** stepper (positioning) + DC motor (drilling) + servo (containment)
+- **Precision sensing:** small-mass load-cell calibration in a noisy, vibrating environment
+- **Modular design:** built to plug into the rover's chassis, robotic arm and control system
 
-Engineering focus areas:
+**Tech:** Arduino · stepper / DC / servo motors · HX711 load cell · limit switches · embedded C++
 
-Non-blocking, priority-based embedded control (limit switches always checked first, ensuring immediate and safe motor cutoff)
-Multi-motor coordination (stepper for positioning, DC motor for drilling, servo for sample containment)
-Precision load-cell calibration for small-mass sensing in noisy mechanical conditions
-Modular subsystem design built to integrate with the rover's broader chassis, robotic arm, and control architecture
+📁 [<img width="1120" height="837" alt="Screenshot 2025-10-06 at 3 32 34 PM" src="https://github.com/user-attachments/assets/3b8e8643-de4f-4da1-8432-7495bd5832f0" />
+<img width="646" height="203" alt="Screenshot 2025-09-08 at 3 27 44 PM" src="https://github.com/user-attachments/assets/4e5f4ea4-e991-4e30-a178-9afed7a448b5" /> <img width="1280" height="748" alt="PHOTO-2025-09-11-23-32-19" src="https://github.com/user-attachments/assets/2d1e7f14-556e-4e44-b892-2d542322affe" />
+<img width="1280" height="1024" alt="PHOTO-2025-09-08-16-27-00" src="https://github.com/user-attachments/assets/74f2d390-ca8e-4aa8-baa2-c7093354e211" />
 
-This subsystem was one of the most rewarding parts of the build — it's a small-scale example of the kind of automated science payload used on real planetary rovers, and getting the timing, safety interlocks, and sensor calibration right taught me a lot about robust embedded systems design.
-
-https://drive.google.com/drive/folders/1QmFFqN8Sg-0dtF8WG9kC8Mo-zma0Cf8U?usp=sharing
+(https://drive.google.com/drive/folders/1QmFFqN8Sg-0dtF8WG9kC8Mo-zma0Cf8U?usp=sharing)
 
 More to come on the 5-DOF robotic arm and full rover integration 👇
 
-<img width="1120" height="837" alt="Screenshot 2025-10-06 at 3 32 34 PM" src="https://github.com/user-attachments/assets/3b8e8643-de4f-4da1-8432-7495bd5832f0" />
-<img width="646" height="203" alt="Screenshot 2025-09-08 at 3 27 44 PM" src="https://github.com/user-attachments/assets/4e5f4ea4-e991-4e30-a178-9afed7a448b5" />
-<img width="1280" height="748" alt="PHOTO-2025-09-11-23-32-19" src="https://github.com/user-attachments/assets/2d1e7f14-556e-4e44-b892-2d542322affe" />
-<img width="1280" height="1024" alt="PHOTO-2025-09-08-16-27-00" src="https://github.com/user-attachments/assets/74f2d390-ca8e-4aa8-baa2-c7093354e211" />
+
 
 
 
