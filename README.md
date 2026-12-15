@@ -118,10 +118,6 @@ Agriculture uses about 70% of the world's freshwater, and much of it is lost to 
 
 I designed and built the **Science Box**, an autonomous drilling and sample-collection subsystem inspired by real planetary rover payloads.
 
-<p align="center">
-  <img src="images/science-box.jpg" width="45%">
-  <img src="images/science-box-drill.jpg" width="45%">
-</p>
 
 ### ⚙️ How it works
 1. 🔩 **Positioning:** a stepper motor lowers the drill dock, with limit switches marking the exact depth boundary
