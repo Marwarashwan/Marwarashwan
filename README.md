@@ -90,12 +90,15 @@ After publishing, I turned the static prototype into a connected **ESP32** syste
 ---
 
 
-
-
 ## 🌱 Case Study #2: GAITH — Urban Farming Robot
 **WRO 2025 — Future Innovators (Senior)** · Role: [technical mentor / volunteer engineer for a high-school team]
 
 Agriculture uses about 70% of the world's freshwater, and much of it is lost to inefficient irrigation. **GAITH** is a multifunctional urban farming robot that combines IoT sensors, computer vision and automation to water crops precisely, monitor soil health and support crop growth in cities.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b50e7b47-43c0-4d47-9897-7f943dc0d63e" width="60%">
+  <img src="https://github.com/user-attachments/assets/794062bd-9ea8-43bb-b6cb-79331b1648a4" width="27%">
+</p>
 
 **How it works:** 💧 smart irrigation · 🌡️ soil monitoring (moisture, NPK, pH) · 🌿 crop-health detection
 
@@ -111,22 +114,29 @@ Agriculture uses about 70% of the world's freshwater, and much of it is lost to 
 
 **Tech:** Python · OpenCV · TensorFlow Lite · Raspberry Pi · Arduino · Flask · MQTT
 
-
-<img width="1280" height="880" alt="WhatsApp Image 2025-08-13 at 22 41 13" src="https://github.com/user-attachments/assets/b50e7b47-43c0-4d47-9897-7f943dc0d63e" />
-<img width="1024" height="1536" alt="WhatsApp Image 2025-08-16 at 17 50 09" src="https://github.com/user-attachments/assets/794062bd-9ea8-43bb-b6cb-79331b1648a4" />
-
+---
 
 ## 🔬 Case Study #3: Science Box — Automated Sample Collection for a Space Rover
 **RQ Science & Technology** · Part of the space rover project, alongside the 5-DOF robotic arm
 
 I designed and built the **Science Box**, an autonomous drilling and sample-collection subsystem inspired by real planetary rover payloads.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2d1e7f14-556e-4e44-b892-2d542322affe" width="52%">
+  <img src="https://github.com/user-attachments/assets/74f2d390-ca8e-4aa8-baa2-c7093354e211" width="38%">
+</p>
 
 ### ⚙️ How it works
 1. 🔩 **Positioning:** a stepper motor lowers the drill dock, with limit switches marking the exact depth boundary
 2. 🌀 **Drilling:** a DC motor spins the drill shaft down to a **30 cm** target depth
 3. 🧪 **Collection:** a servo opens the sample container's lid so material funnels into the chamber as the drill cuts through the layers
 4. ⚖️ **Weighing:** an HX711 load cell measures the sample to a target mass (e.g. **10 g**), calibrated for offset, gain drift and motor vibration
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3b8e8643-de4f-4da1-8432-7495bd5832f0" width="60%">
+  <br>
+  <img src="https://github.com/user-attachments/assets/4e5f4ea4-e991-4e30-a178-9afed7a448b5" width="55%">
+</p>
 
 ### 🛠️ Engineering focus
 - **Safety-first, non-blocking control:** limit switches are always checked first for an instant motor cutoff
@@ -136,32 +146,29 @@ I designed and built the **Science Box**, an autonomous drilling and sample-coll
 
 **Tech:** Arduino · stepper / DC / servo motors · HX711 load cell · limit switches · embedded C++
 
-<img width="1120" height="837" alt="Screenshot 2025-10-06 at 3 32 34 PM" src="https://github.com/user-attachments/assets/3b8e8643-de4f-4da1-8432-7495bd5832f0" />
-<img width="646" height="203" alt="Screenshot 2025-09-08 at 3 27 44 PM" src="https://github.com/user-attachments/assets/4e5f4ea4-e991-4e30-a178-9afed7a448b5" /> <img width="1280" height="748" alt="PHOTO-2025-09-11-23-32-19" src="https://github.com/user-attachments/assets/2d1e7f14-556e-4e44-b892-2d542322affe" />
-<img width="1280" height="1024" alt="PHOTO-2025-09-08-16-27-00" src="https://github.com/user-attachments/assets/74f2d390-ca8e-4aa8-baa2-c7093354e211" />
+📁 [More photos & videos](https://drive.google.com/drive/folders/1QmFFqN8Sg-0dtF8WG9kC8Mo-zma0Cf8U?usp=sharing)
 
-(https://drive.google.com/drive/folders/1QmFFqN8Sg-0dtF8WG9kC8Mo-zma0Cf8U?usp=sharing)
+➡️ The arm it works with: **Case Study #4** below
 
-More to come on the 5-DOF robotic arm and full rover integration 👇
+---
 
-# 🦾 5-DOF Space Rover Robotic Arm
-
+## 🦾 Case Study #4: 5-DOF Space Rover Robotic Arm
 **RQ Science & Technology × Canadian University Dubai** · R&D project
 
 A lab-scale robotic arm for a planetary exploration rover, designed for precise sampling, inspection and safe stowing in a harsh, unpredictable environment.
 
 <p align="center">
-  <img src="images/arm-cad.png" width="45%">
-  <img src="images/arm-prototype.jpg" width="45%">
+  <img src="https://github.com/user-attachments/assets/75271b12-b029-4c9f-b8c5-f527f250209c" width="44%">
+  <img src="https://github.com/user-attachments/assets/e9f3adee-a4aa-4ad1-b84e-d7c9097235cb" width="46%">
 </p>
 
-## 🌍 The challenge
+### 🌍 The challenge
 Rover arms on Mars and the Moon have to:
 - **Handle irregular samples** (rocks, regolith) with fine, multi-axis control
 - **Use very little power** and survive faults, because nobody can repair them
 - **Act on their own**: with up to ~20 minutes of delay to Mars, real-time control from Earth isn't possible, so safety checks and error recovery must run on board
 
-## 🛠️ Design
+### 🛠️ Design
 | Joint | Function |
 |---|---|
 | 1. Base rotation | Swings the whole arm side to side |
@@ -172,39 +179,28 @@ Rover arms on Mars and the Moon have to:
 
 Plus a fixed sampling tool (drill / probe) near the base. Modelled in **SolidWorks**.
 
-## 💻 Development pipeline
-1. **Simulation:** kinematics, workspace limits and joint paths tested in **RoboDK**, driven from Python (VS Code) through the RoboDK API, so collisions are caught before touching hardware. Chosen for a lightweight, cross-platform workflow.
-2. **Hardware:** validated logic moved to efficient **C++ on an Arduino**, driving the motor drivers, actuators and position feedback of the prototype.
-3. **Control interface:** a Python controller (`rover_arm.py`) talks to the microcontroller over serial.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a1c22eda-41d9-4e23-871f-67f2645dc908" width="40%">
+  <img src="https://github.com/user-attachments/assets/4e28b538-f18c-43a6-af4d-90a9b90d0554" width="40%">
+</p>
 
-## ⚙️ Control software features (`rover_arm.py`)
+### 💻 Development pipeline
+1. **Simulation:** kinematics, workspace limits and joint paths tested in **RoboDK**, driven from Python (VS Code) through the RoboDK API, so collisions are caught before touching hardware
+2. **Hardware:** validated logic moved to efficient **C++ on an Arduino**, driving the motor drivers, actuators and position feedback of the prototype
+3. **Control interface:** a Python controller (`rover_arm.py`) talks to the microcontroller over serial
+
+### ⚙️ Control software features
 - **Mission presets:** stowed, deploy, sample, inspect, calibrate
 - **Smooth motion:** linear interpolation between poses, with every target clamped to joint limits
 - **Automated sequences:** full sample collection (deploy → open gripper → sample → drill → close → stow) and inspection
-- **Safety:** emergency stop that cuts torque and blocks movement mid-sequence, plus a background monitoring thread that trips the stop on over-temperature (> 60 °C) or over-current (> 1000 mA)
+- **Safety:** emergency stop that cuts torque and blocks movement mid-sequence, plus a background thread that trips the stop on over-temperature (> 60 °C) or over-current (> 1000 mA)
 - **Logging:** timestamped telemetry log, exportable to JSON; save / load positions
 
-## ▶️ Run it
-```bash
-pip install pyserial
-python rover_arm.py
-```
-The script tries common serial ports (`/dev/ttyUSB0`, `COM3`…) and opens a menu (1 = Stowed, 2 = Deploy, 3 = Sample, E = Emergency stop…).
+**Tech:** Python · pyserial · threading · C++ / Arduino · RoboDK API · SolidWorks
 
-## 🧰 Tech
-Python · pyserial · threading · C++ / Arduino · RoboDK API · SolidWorks
+👉 [Code & full write-up](https://github.com/Marwarashwan/ROVER-ARM-CODE) · 📁 [Photos & videos](https://drive.google.com/drive/folders/1EyuNtq7RZq964N6GeBAfjuCYEUS0A0SB?usp=drive_link)
 
-
-## Arm Design 
-<img width="445" height="421" alt="Screenshot 2026-06-29 at 4 45 49 pm" src="https://github.com/user-attachments/assets/75271b12-b029-4c9f-b8c5-f527f250209c" />
-<img width="645" height="569" alt="Screenshot 2026-06-29 at 4 40 48 pm" src="https://github.com/user-attachments/assets/e9f3adee-a4aa-4ad1-b84e-d7c9097235cb" />
-<img width="645" height="723" alt="Screenshot 2026-06-29 at 4 40 27 pm" src="https://github.com/user-attachments/assets/a1c22eda-41d9-4e23-871f-67f2645dc908" />
-<img width="645" height="723" alt="Screenshot 2026-06-29 at 4 39 42 pm" src="https://github.com/user-attachments/assets/4e28b538-f18c-43a6-af4d-90a9b90d0554" />
-
-
-👉 [Code & full write-up](https://github.com/Marwarashwan/ROVER-ARM-CODE)
-
-https://drive.google.com/drive/folders/1EyuNtq7RZq964N6GeBAfjuCYEUS0A0SB?usp=drive_link
+---
 
 ## 🧩 Mini Projects
 
