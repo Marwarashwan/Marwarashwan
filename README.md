@@ -1,9 +1,11 @@
 # Hi, I'm Marwa Rashwan 👋🏼 👩🏼‍🚀 👷🏻‍♀️ 💻
-### Mechatronics Engineer & Technical Project Manager
+### Mechatronics Engineer | Robotics · Embedded Systems · Automation
 
-- 🎓 Fresh Graduate in Electrical Engineering (Mechatronics) from Canadian University Dubai
-- 🔭 Currently managing STEM & AI initiatives at Edutech
-- 🛠️ Core Focus: Autonomous Control Systems, ROS 2, Embedded Systems (Arduino, Raspberry Pi, PLC), & AI/ML
+- 🎓 B.Sc. Electrical Engineering (Mechatronics), Canadian University Dubai, 2026
+- 🔭 Currently: Technical Project Manager at **Edutech**, running STEM & AI programs and improving software platforms and websites for clients such as **EGA**
+- 🚀 R&D at RQ Science & Technology: 5-DOF space rover arm & Smart EV Explorer
+- 🛠️ Core focus: autonomous control systems, ROS 2, embedded systems (Arduino, ESP32, Raspberry Pi, PLC) & AI/ML
+- 📄 Co-author of an IEEE paper · 🏆 winner of two IEEE competitions
 
 
 About me:
