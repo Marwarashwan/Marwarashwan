@@ -21,254 +21,77 @@ Experience: Software programming (Python, C++, Java) | Circuit Design & Signal P
 
 Someone who wants to share hands-on technical skills and a deep interest in addressing real engineering problems to a team that is tackling relevant energy and automation challenges.
 
-Case Study #1: Comparative Study of Fixed and Adaptive
-Impedance Matching for Piezoelectric Smart-
-Pavements: Powering Integrated Pathway
-Illumination on Viscoelastic Surfaces
----
 
-Featured Publication & Research
+## ⚡ Case Study #1: Smart Piezoelectric Energy-Harvesting Walkway
+**From a published IEEE paper to an IoT-enabled smart city node**
 
-Published in IEEE | Co-Authored & Presented with Canadian University Dubai Team*
+📄 **IEEE paper:** *Comparative Study of Fixed and Adaptive Impedance Matching for Piezoelectric Smart-Pavements: Powering Integrated Pathway Illumination on Viscoelastic Surfaces*
+👥 Co-authored and presented with the Canadian University Dubai team
 
-Overview: Designed and developed a smart pedestrian energy-harvesting tile system that converts human footstep kinetic energy into electrical power for sustainable urban lighting.
-Core Innovation:Implemented an Adaptive Impedance Matching (AIM)algorithm in MATLAB to dynamically optimize electrical load resistance ($30\text{ k}\Omega \text{ to } 200\text{ k}\Omega$) against varying footstep forces and frequencies on viscoelastic surfaces.
-Key Achievements & Impact:
-25–35% Increase in harvested energy efficiency compared to traditional fixed-impedance systems.
->30% Extension in LED pathway illumination time.
-28.5% Tile Reduction: Lowered the required tile count from 28 to 20 tiles for pathway lighting, achieving a net installation cost saving of **~580 AED per unit under UAE infrastructure costing models.
-Tech Stack: MATLAB (AIM Simulation & Modeling), 2D/3D CAD (AutoCAD/SolidWorks), Piezoelectric Transducers, Power Electronics (Full-Wave Bridge Rectification, Signal Conditioning, Capacitive Storage), Prototyping.
+Energy-harvesting floor tiles that turn footsteps into electricity for pathway lighting, upgraded after publication into a connected mechatronics system.
+
+### 🔬 Phase 1: Research & the AIM algorithm (published in IEEE)
+Piezo harvesters lose power when step force and walking speed change. I developed an **Adaptive Impedance Matching (AIM)** algorithm in MATLAB that keeps adjusting the load resistance (30 kΩ – 200 kΩ) to match each footstep.
+
+| Result | vs. fixed-impedance systems |
+|---|---|
+| ⚡ Harvested energy | **+25–35%** |
+| 💡 LED lighting time | **+30%** |
+| 🧱 Tiles needed | **28 → 20 (−28.5%)**, saving ~580 AED under a UAE cost model |
+
+### 🚀 Phase 2: Upgrade to an IoT mechatronics node
+After publishing, I turned the static prototype into a connected **ESP32** system, simulated in **Wokwi**. It shows live energy data, sends it to the cloud and can be controlled remotely.
+
+```
+[Piezo tile] → [Rectifier + 1000µF cap] → [ESP32 + AIM logic] → [Pathway LED / battery]
+                                                   ↓
+                         [TFT screen + NeoPixel ring] → [Adafruit IO cloud dashboard (MQTT)]
+```
+
+<details>
+<summary><b>🛠️ Technical details (click to expand)</b></summary>
+
+**Hardware (Phase 1)**
+- 35 mm PZT discs in a 40 × 40 cm acrylic-foam tile
+- 1N4007 full-wave bridge rectifier + 1000 µF storage capacitor driving pathway LEDs
+
+**Embedded & IoT (Phase 2)**
+- **ESP32 DevKit V1:** control logic, display and Wi-Fi
+- **Slide potentiometer (D32):** simulates footstep pressure
+- **Streetlight LED (D13, 220 Ω):** turns on when stored energy passes a threshold
+- **ILI9341 TFT:** live step count, capacitor voltage and battery level
+- **NeoPixel ring:** energy level by colour (red = low, yellow = medium, green = full)
+- **Adafruit IO over MQTT:** 4 live feeds (voltage, steps, battery, step strength), sent every 3 s to respect rate limits, plus a **remote reset** switch from the cloud
+
+**Prototype v1 → Upgraded v2**
+
+| | v1 | v2 |
+|---|---|---|
+| Controller | Arduino Mega | ESP32 (Wi-Fi/Bluetooth) |
+| Display | I2C LCD | TFT screen + NeoPixel ring |
+| Cloud | None | Adafruit IO dashboard (MQTT) |
+| Control | Manual reset | Remote cloud reset |
+| Testing | Physical (parts wear out) | Wokwi simulation (repeatable) |
+| AIM visibility | Only in MATLAB graphs | Live colour feedback |
+
+</details>
+
+**Why it matters:** low-cost, modular nodes that can scale across walkways, transport hubs and parks, and let city engineers monitor foot traffic and energy remotely.
+
+**Tech:** MATLAB · ESP32 · Arduino · MQTT · Adafruit IO · Wokwi · power electronics · AutoCAD / SolidWorks
+
 
 ---
 <img width="1472" height="704" alt="PHOTO-2026-01-30-17-56-35" src="https://github.com/user-attachments/assets/bd6a50da-8857-43bc-8f67-a707115b2d3e" />
 <img width="899" height="874" alt="047DC596-4FF5-4681-B9CA-C1B6E8FF6CAB_1_105_c" src="https://github.com/user-attachments/assets/99d5a9b5-2bd9-480a-b1c3-1ba159231224" />
 
- ⚡ Smart Piezoelectric Energy Harvesting Walkway: From Physics to IoT-Enabled Smart City Node
-
-IEEE Research Paper:** *Comparative Study of Fixed and Adaptive Impedance Matching for Piezoelectric Smart-Pavements: Powering Integrated Pathway Illumination on Viscoelastic Surfaces*  
-> **Authors:** Marwa Rashwan & CUD Research Team | **Published by:** IEEE
-
----
-
-📌 Project Evolution & System Overview
-
-This project bridges mechanical energy harvesting, dynamic power electronics, embedded computing, and IoT cloud telemetry to transform wasted pedestrian foot traffic into functional urban infrastructure.
-
-Here is a updated, comprehensive, and technical breakdown that bridges your **IEEE-published research paper** with the **Phase 2 ESP32 & IoT Smart Mechatronics System Advancement**.
-
-You can use this Markdown snippet directly on your **GitHub Repository README** or **GitHub Profile README**.
-
----
-
-
-# ⚡ Smart Piezoelectric Energy Harvesting Walkway: From Physics to IoT-Enabled Smart City Node
-
-> **IEEE Research Paper:** *Comparative Study of Fixed and Adaptive Impedance Matching for Piezoelectric Smart-Pavements: Powering Integrated Pathway Illumination on Viscoelastic Surfaces*  
-> **Authors:** Marwa Rashwan & CUD Research Team | **Published by:** IEEE
-
----
-
-## 📌 Project Evolution & System Overview
-
-This project bridges mechanical energy harvesting, dynamic power electronics, embedded computing, and IoT cloud telemetry to transform wasted pedestrian foot traffic into functional urban infrastructure. 
-
-Case Study #1: Comparative Study of Fixed and Adaptive
-Impedance Matching for Piezoelectric Smart-
-Pavements: Powering Integrated Pathway
-Illumination on Viscoelastic Surfaces
----
-
-Featured Publication & Research
-
-*Published in **IEEE** | Co-Authored & Presented with Canadian University Dubai Team*
-
-Overview: Designed and developed a smart pedestrian energy-harvesting tile system that converts human footstep kinetic energy into electrical power for sustainable urban lighting.
-Core Innovation:Implemented an **Adaptive Impedance Matching (AIM)algorithm in MATLAB to dynamically optimize electrical load resistance ($30\text{ k}\Omega \text{ to } 200\text{ k}\Omega$) against varying footstep forces and frequencies on viscoelastic surfaces.
-Key Achievements & Impact:
-25–35% Increase in harvested energy efficiency compared to traditional fixed-impedance systems.
->30% Extension in LED pathway illumination time.
-28.5% Tile Reduction:** Lowered the required tile count from 28 to 20 tiles for pathway lighting, achieving a net installation cost saving of **~580 AED per unit** under UAE infrastructure costing models.
-Tech Stack: MATLAB (AIM Simulation & Modeling), 2D/3D CAD (AutoCAD/SolidWorks), Piezoelectric Transducers, Power Electronics (Full-Wave Bridge Rectification, Signal Conditioning, Capacitive Storage), Prototyping.
-
----
-
- ⚡ Smart Piezoelectric Energy Harvesting Walkway: From Physics to IoT-Enabled Smart City Node
-
-IEEE Research Paper:** *Comparative Study of Fixed and Adaptive Impedance Matching for Piezoelectric Smart-Pavements: Powering Integrated Pathway Illumination on Viscoelastic Surfaces*  
-> **Authors:** Marwa Rashwan & CUD Research Team | **Published by:** IEEE
-
----
-
-📌 Project Evolution & System Overview
-
-This project bridges mechanical energy harvesting, dynamic power electronics, embedded computing, and IoT cloud telemetry to transform wasted pedestrian foot traffic into functional urban infrastructure.
-
-Here is a updated, comprehensive, and technical breakdown that bridges your **IEEE-published research paper** with the **Phase 2 ESP32 & IoT Smart Mechatronics System Advancement**.
-
-You can use this Markdown snippet directly on your **GitHub Repository README** or **GitHub Profile README**.
-
----
-
-```markdown
-# ⚡ Smart Piezoelectric Energy Harvesting Walkway: From Physics to IoT-Enabled Smart City Node
-
-> **IEEE Research Paper:** *Comparative Study of Fixed and Adaptive Impedance Matching for Piezoelectric Smart-Pavements: Powering Integrated Pathway Illumination on Viscoelastic Surfaces*  
-> **Authors:** Marwa Rashwan & CUD Research Team | **Published by:** IEEE
-
----
-
-## 📌 Project Evolution & System Overview
-
-This project bridges mechanical energy harvesting, dynamic power electronics, embedded computing, and IoT cloud telemetry to transform wasted pedestrian foot traffic into functional urban infrastructure. 
-
-
-```
-
-┌─────────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
-│    MECHANICAL INPUT     │ ──> │   POWER CONDITIONING     │ ──> │   EMBEDDED CONTROL (MCU) │
-│ 35mm Piezo Discs        │     │ Bridge Rectification     │     │ ESP32 DevKit V1          │
-│ Viscoelastic Tile       │     │ 1000µF Smoothing Cap     │     │ AIM Algorithm Exec       │
-└─────────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
-│
-▼
-┌─────────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
-│   CLOUD TELEMETRY       │ <── │   LOCAL VISUALIZATION    │ <── │   ACTUATION / LOAD       │
-│ Adafruit IO Cloud Dashboard│  │ ILI9341 TFT Screen       │     │ Pathway LED (Illum.)     │
-│ MQTT / Bidirectional Sync │     │ NeoPixel Energy Ring     │     │ Battery Storage          │
-└─────────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
-
-```
-
----
-
-🔬 Phase 1: Physical Harvesting & Adaptive Impedance Matching (AIM)
-
-In traditional piezoelectric energy harvesters, nonlinear mechanical-electrical dynamics cause severe power drops when step cadence or body weight varies. To resolve this, an Adaptive Impedance Matching (AIM) algorithm was formulated and validated via MATLAB.
-
-Piezoelectric Transducer Layer:Uses $35\text{ mm}$ PZT discs embedded in a $40\times 40\text{ cm}$ acrylic-foam composite tile. Dynamic force deforms the discs to induce voltage through the direct piezoelectric effect.
-Power Electronics:Energy is passed through a 1N4007 full-wave bridge rectifier and conditioned across a $1000\mu\text{F}$ storage capacitor to drive pathway LEDs.
-AIM Performance Impact:
-25–35% Increase in cumulative harvested energy over fixed-impedance harvesters.
->30% Extension** in active LED illumination duration.
-28.5% Tile Count Reduction:** Reduced required tile density from 28 to 20 units for pathway lighting, lowering net installation costs by ~580 AED per node** under UAE infrastructure models.
-
----
-
- 🚀 Phase 2: System Advancement — ESP32 Smart IoT Mechatronics Node
-
-To address the limitations of static hardware prototypes (e.g., lack of remote telemetry, unobservable AIM dynamics, and component wear during testing), the system was upgraded into a full **IoT-connected Smart City Mechatronic Node** simulated in Wokwi and driven by an **ESP32 DevKit V1**.
-
- 🛠️ Hardware & Embedded Architecture
-Central Microcontroller:ESP32 DevKit V1 (executes local control logic, display rendering, and Wi-Fi data dispatch).
-Sensor Simulation & Actuation:
-Slide Potentiometer (Pin D32):Simulates dynamic footstep pressure inputs and non-linear mechanical stress.
-Park Streetlight (Pin D13):Current-limited via $220\Omega$ resistor; triggers automatically upon energy threshold detection.
-Local Visual Feedback System:
-ILI9341 TFT Display:Renders real-time telemetry including step count, capacitor voltage, and battery charge level.
-NeoPixel Ring:Provides dynamic, real-time energy visualization (Red = Low, Yellow = Medium, Green = Peak Storage), making the underlying AIM tracking behavior instantly visible.
-
- ☁️ Cloud Connectivity & Bidirectional Control (Adafruit IO)
-Wi-Fi Telemetry & MQTT:** Transmits 4 continuous data feeds (Voltage, Step Count, Battery Level, Step Strength) to Adafruit IO.
-Live Analytics:Live line-chart plotting for voltage accumulation with rate-limit protection (1 transmission per 3 seconds).
-Bidirectional Remote Control:Features a cloud-side **Remote Reset Switch** that clears local hardware step counters and syncs display metrics over Wi-Fi.
-
----
-
-📊 Key System Advancements (Midterm vs. Final System)
-
-| Feature / Metric | Midterm Prototype | Final Advanced Mechatronics System |
-| :--- | :--- | :--- |
-| Microcontroller & Processing| Arduino MEGA | ESP32 DevKit V1 (Wi-Fi/Bluetooth Enabled) |
-| Local Display| I2C LCD (basic numeric text) | **ILI9341 TFT Screen + NeoPixel RGB Energy Ring |
-| Telemetry & Cloud| None (Isolated On-Site System) | **Adafruit IO Cloud Dashboard via Wi-Fi (MQTT)|
-| System Control | Local manual reset | **Bidirectional Cloud Control (Remote Cloud Reset)|
-| Testing Methodology| Hardwired Physical Wear-prone Test | Wokwi Virtual Environment (Repeatable & Wear-Free)|
-| AIM Visibility| Invisible (Hidden in MATLAB graphs) | **Real-time Visual Feedback via Color-Coded NeoPixel Ring |
-
----
-
- 💡 Practical Smart City Impact
-
-1. Modularity & Scalability:** Designed as an independent, low-cost sensor node that can be scaled across urban walkways, transport hubs, and public parks without additional infrastructure.
-2. Simulation-First Engineering:** Rapidly isolates control logic, testing real-world footstep force variations and environmental factors without physical hardware degradation.
-3. Data-Driven Maintenance:** Enables municipal engineers to remotely monitor structural foot-traffic density and harvesting efficiency in real time from a central cloud server.
-
-```
 https://www.canva.com/design/DAHJHUYjjDU/Q_skyJPyaM1heRoFM90Q0w/edit
 
-```
-
-┌─────────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
-│    MECHANICAL INPUT     │ ──> │   POWER CONDITIONING     │ ──> │   EMBEDDED CONTROL (MCU) │
-│ 35mm Piezo Discs        │     │ Bridge Rectification     │     │ ESP32 DevKit V1          │
-│ Viscoelastic Tile       │     │ 1000µF Smoothing Cap     │     │ AIM Algorithm Exec       │
-└─────────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
-│
-▼
-┌─────────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
-│   CLOUD TELEMETRY       │ <── │   LOCAL VISUALIZATION    │ <── │   ACTUATION / LOAD       │
-│ Adafruit IO Cloud Dashboard│  │ ILI9341 TFT Screen       │     │ Pathway LED (Illum.)     │
-│ MQTT / Bidirectional Sync │     │ NeoPixel Energy Ring     │     │ Battery Storage          │
-└─────────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
-
-```
-
----
-
-🔬 Phase 1: Physical Harvesting & Adaptive Impedance Matching (AIM)
-
-In traditional piezoelectric energy harvesters, nonlinear mechanical-electrical dynamics cause severe power drops when step cadence or body weight varies. To resolve this, an Adaptive Impedance Matching (AIM) algorithm was formulated and validated via MATLAB.
-
-Piezoelectric Transducer Layer:Uses $35\text{ mm}$ PZT discs embedded in a $40\times 40\text{ cm}$ acrylic-foam composite tile. Dynamic force deforms the discs to induce voltage through the direct piezoelectric effect.
-Power Electronics:Energy is passed through a 1N4007 full-wave bridge rectifier and conditioned across a $1000\mu\text{F}$ storage capacitor to drive pathway LEDs.
-AIM Performance Impact:
-25–35% Increase in cumulative harvested energy over fixed-impedance harvesters.
->30% Extension** in active LED illumination duration.
-28.5% Tile Count Reduction:** Reduced required tile density from 28 to 20 units for pathway lighting, lowering net installation costs by ~580 AED per node** under UAE infrastructure models.
-
----
-
- 🚀 Phase 2: System Advancement — ESP32 Smart IoT Mechatronics Node
-
-To address the limitations of static hardware prototypes (e.g., lack of remote telemetry, unobservable AIM dynamics, and component wear during testing), the system was upgraded into a full **IoT-connected Smart City Mechatronic Node** simulated in Wokwi and driven by an **ESP32 DevKit V1**.
-
- 🛠️ Hardware & Embedded Architecture
-Central Microcontroller:ESP32 DevKit V1 (executes local control logic, display rendering, and Wi-Fi data dispatch).
-Sensor Simulation & Actuation:
-Slide Potentiometer (Pin D32):Simulates dynamic footstep pressure inputs and non-linear mechanical stress.
-Park Streetlight (Pin D13):Current-limited via $220\Omega$ resistor; triggers automatically upon energy threshold detection.
-Local Visual Feedback System:
-ILI9341 TFT Display:Renders real-time telemetry including step count, capacitor voltage, and battery charge level.
-NeoPixel Ring:Provides dynamic, real-time energy visualization (Red = Low, Yellow = Medium, Green = Peak Storage), making the underlying AIM tracking behavior instantly visible.
-
-☁️ Cloud Connectivity & Bidirectional Control (Adafruit IO)
-Wi-Fi Telemetry & MQTT:Transmits 4 continuous data feeds (Voltage, Step Count, Battery Level, Step Strength) to Adafruit IO.
-Live Analytics:Live line-chart plotting for voltage accumulation with rate-limit protection (1 transmission per 3 seconds).
-Bidirectional Remote Control:Features a cloud-side **Remote Reset Switch** that clears local hardware step counters and syncs display metrics over Wi-Fi.
-
----
-
-📊 Key System Advancements (Midterm vs. Final System)
-
-| Feature / Metric | Midterm Prototype | Final Advanced Mechatronics System |
-| :--- | :--- | :--- |
-| Microcontroller & Processing| Arduino MEGA | ESP32 DevKit V1 (Wi-Fi/Bluetooth Enabled) |
-| Local Display| I2C LCD (basic numeric text) | **ILI9341 TFT Screen + NeoPixel RGB Energy Ring |
-| Telemetry & Cloud| None (Isolated On-Site System) | **Adafruit IO Cloud Dashboard via Wi-Fi (MQTT)|
-| System Control | Local manual reset | **Bidirectional Cloud Control (Remote Cloud Reset)|
-| Testing Methodology| Hardwired Physical Wear-prone Test | Wokwi Virtual Environment (Repeatable & Wear-Free)|
-| AIM Visibility| Invisible (Hidden in MATLAB graphs) | **Real-time Visual Feedback via Color-Coded NeoPixel Ring |
-
----
-
- 💡 Practical Smart City Impact
-
-1. Modularity & Scalability:Designed as an independent, low-cost sensor node that can be scaled across urban walkways, transport hubs, and public parks without additional infrastructure.
-2. Simulation-First Engineering:Rapidly isolates control logic, testing real-world footstep force variations and environmental factors without physical hardware degradation.
-3. Data-Driven Maintenance:Enables municipal engineers to remotely monitor structural foot-traffic density and harvesting efficiency in real time from a central cloud server.
 
 
-https://www.canva.com/design/DAHJHUYjjDU/Q_skyJPyaM1heRoFM90Q0w/edit
+
+
+
 
 <img width="1280" height="880" alt="WhatsApp Image 2025-08-13 at 22 41 13" src="https://github.com/user-attachments/assets/b50e7b47-43c0-4d47-9897-7f943dc0d63e" />
 <img width="1024" height="1536" alt="WhatsApp Image 2025-08-16 at 17 50 09" src="https://github.com/user-attachments/assets/794062bd-9ea8-43bb-b6cb-79331b1648a4" />
