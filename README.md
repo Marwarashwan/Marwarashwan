@@ -341,12 +341,80 @@ flowchart LR
 
 *Developed with the engineering team at RQ Science & Technology, Sharjah, UAE.*
 
+
+## 🏭 Case Study #6: Industrial Quality Inspection → MATLAB → Gazebo Factory Cell
+**Personal project** · computer vision + machine learning + robotics + simulation
+
+A vision inspector finds and measures industrial parts in a photo. The same measurements then drive a MATLAB gear-train model and a Gazebo work cell where a robot arm picks those exact parts from a tray.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/77b72b3d-92d4-4ca7-a074-a68483b787b0" width="46%">
+  <img src="https://github.com/user-attachments/assets/563b4baa-7e61-4591-a1d1-eeede0c3b519" width="44%">
+</p>
+
+```
+photo → vision inspector (OpenCV + Random Forest) → gear_params.json ─┬→ MATLAB gear-train model
+                                                                      └→ Gazebo world → ROS 2 pick-and-place
+```
+
+### 🔍 Stage 1: Vision inspector (OpenCV + Random Forest)
+Started with hand-written OpenCV rules (solidity, circularity, aspect ratio), found where they broke on rust, shadows and worn teeth, then replaced them with a **Random Forest** trained on 14 shape features.
+
+- Classifies **gears, bearings / rings and non-gear objects**, and measures tooth count, tip / root / pitch radius, bore size and bore concentricity
+- Logs every object to CSV and writes `gear_params.json` for the simulations
+- Includes a review loop: correct `review_me.csv`, then retrain with `--learn`
+
+| Result | |
+|---|---|
+| 🎯 Hold-out accuracy (1,800 synthetic examples never seen in training) | **99.4%** |
+| 🔁 5-fold cross-validation | **99.4% ± 0.1%** |
+| 🧪 Test images with known ground truth (gears 20/24/51 teeth, centred and off-centre bearings, thin washer, gear + bearing together) | **6 / 6 correct** |
+| 🧠 Top features the model relies on | bore ratio, bore concentricity, dominant tooth frequency |
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/23c1c055-c2f7-4221-9b74-2c7a89e4449d" width="70%">
+  <br><sub>Inspection summary: every detected object with its measurements and classification</sub>
+</p>
+
+### ⚙️ Stage 2: MATLAB gear-train model
+- Animates the detected gear train with **real involute tooth profiles**, a live speed slider and play / pause
+- Propagates an input torque through every meshing pair and estimates torque and tangential force per gear (ideal, lossless estimate)
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cd99efed-6537-44f6-a818-0440a187b010" width="40%">
+</p>
+
+### 🤖 Stage 3: Gazebo factory cell (ROS 2)
+- **World generator:** turns the inspector's measurements into a full work cell: platform, tray, camera station with ring light, control cabinet with stack light and E-STOP, and a realistic model of each part
+- **Kinematics:** closed-form forward and inverse kinematics for a 4-joint arm
+- **ROS 2 node:** runs the full pick → retreat → place cycle and waits for joint-state confirmation at every move
+- **Layout logic:** separates parts that overlap in the photo and spaces the place row by each part's real footprint
+
+| Verified before Gazebo | Result |
+|---|---|
+| IK ↔ FK round trip | max error **2.0e-16 m** |
+| Simulated arm vs kinematics (500 random poses) | max difference **2.3e-16 m** |
+| Joint controllers | overshoot **≤ 5.7%**, settle in **≤ 0.7 s** |
+| Every pick / place point | inside reach and joint limits ✅ |
+
+**Status:** running the cell in a live Gazebo is in progress. Next: measure pose error, add **OpenPLC** supervisory logic (start / stop / E-STOP), real grasping, and a physical capture rig.
+
+<details>
+<summary><b>⚠️ Honest limits (click to expand)</b></summary>
+
+- The 99.4% is measured on **synthetic** images. Accuracy on real factory photos still needs a labelled real-photo test set.
+- MATLAB torque and force figures are ideal upper bounds: a photo gives geometry, not load or friction.
+- In Gazebo, the "pick" relocates the part; it is not physical grasping yet.
+
+</details>
+
+**Tech:** Python · OpenCV · scikit-learn · MATLAB · ROS 2 · Gazebo Sim · ros_gz_bridge · three.js
+
+👉 [Code, results & setup guide](https://github.com/Marwarashwan/industrial-quality-inspection)
+
 ---
 
-
-
-
-
+---
 ## 🧩 Mini Projects
 
 ### 🕹️ JumpMan: Arduino OLED Runner Game
