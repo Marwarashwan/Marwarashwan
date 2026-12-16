@@ -201,6 +201,236 @@ Plus a fixed sampling tool (drill / probe) near the base. Modelled in **SolidWor
 👉 [Code & full write-up](https://github.com/Marwarashwan/ROVER-ARM-CODE) · 📁 [Photos & videos](https://drive.google.com/drive/folders/1EyuNtq7RZq964N6GeBAfjuCYEUS0A0SB?usp=drive_link)
 
 ---
+<!--
+  Case Study 5: Smart EV Explorer (portfolio README)
+  Image placeholders are marked with comments that start with "IMAGE:".
+  Put your pictures in an  images/  folder next to this file and keep the file names,
+  or change the paths. Delete any image line you do not need.
+-->
+
+<div align="center">
+
+# Case Study 5: Smart EV Explorer 🚗⚡
+
+**An autonomous-ready electric buggy with a two-computer control and sensing backbone,
+built at RQ Science & Technology, Sharjah**
+
+![Status](https://img.shields.io/badge/status-in%20development-orange)
+![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros)
+![Jetson](https://img.shields.io/badge/NVIDIA-Jetson%20Orin%20Nano-76B900?logo=nvidia&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-4-C51A4A?logo=raspberrypi&logoColor=white)
+![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic-F58113)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+
+<!-- IMAGE: hero photo of the buggy (front three-quarter view works best) -->
+<img src="images/hero.jpg" alt="Smart EV Explorer buggy" width="720">
+
+</div>
+
+---
+
+## Overview
+
+Smart EV Explorer turns a 48 V electric buggy into a sensing, data-logging research
+platform. A **Jetson Orin Nano** runs perception (stereo depth camera, LiDAR, IMU, GPS)
+on ROS 2, while a **Raspberry Pi 4** acts as the vehicle control unit for ultrasonic
+sensing, safety relays and driver feedback. A hardware emergency stop cuts power to the
+whole system.
+
+The project runs from **September 2026** and covers mechanical design, electrical
+integration, software, simulation and a research study on stereo-camera depth accuracy
+for embedded hardware.
+
+**My role:** <!-- edit to match your exact role -->
+- Electrical documentation: wiring schematic of the power and sensing backbone (Fritzing)
+- Jetson and ZED 2i camera bring-up
+- Technical report and user manual
+- Test tooling: Jetson pre-check, recording and analysis scripts
+- Gazebo simulation of the buggy and its test scenes
+- Research planning for the camera-mode study
+
+---
+
+## Highlights
+
+| | |
+|---|---|
+| 🧠 **Two-computer architecture** | Jetson for perception, Raspberry Pi for low-level control, linked over Ethernet |
+| 👁️ **Multi-sensor perception** | ZED 2i stereo depth camera, RPLIDAR S3, WT901 IMU, M9N GPS |
+| 🛑 **Layered safety** | Hardware e-stop, relay interlocks on motor and reverse, software safety states |
+| 🧪 **Simulation first** | Gazebo Harmonic model of the buggy with the same topics as the real sensors |
+| 📊 **Reproducible testing** | One-command recording and analysis, from raw data to paper-ready figures |
+
+---
+
+## System architecture
+
+<!-- IMAGE: your block diagram or Fritzing schematic -->
+<img src="images/architecture.png" alt="System architecture" width="720">
+
+```mermaid
+flowchart LR
+    BAT[48 V battery] --> FUSE[Fuse + master switch] --> ESTOP[Emergency stop]
+    ESTOP --> R12[48 V to 12 V]
+    ESTOP --> R5[48 V to 5 V]
+    R12 --> JET[Jetson Orin Nano<br/>ROS 2 Jazzy]
+    R12 --> RT[Router]
+    R5 --> PI[Raspberry Pi 4<br/>vehicle control unit]
+    JET <-- Ethernet --> RT <-- Ethernet --> PI
+    ZED[ZED 2i depth camera] -- USB --> JET
+    LID[RPLIDAR S3] -- USB --> JET
+    IMU[WT901 IMU] -- USB --> JET
+    GPS[M9N GPS] -- USB --> JET
+    US[8 x ultrasonic sensors] --> PI
+    PI --> REL[Relays: motor interlock, reverse]
+    PI --> HMI[LED strip, buzzer, NFC, temperature]
+```
+
+### Hardware
+
+| Subsystem | Components |
+|---|---|
+| Power | 48 V battery, fuse and master switch, hardware e-stop, 48→12 V and 48→5 V regulators, common ground |
+| High-level computer | NVIDIA Jetson Orin Nano, ROS 2 Jazzy |
+| Perception | Stereolabs ZED 2i (stereo depth), Slamtec RPLIDAR S3 (2D LiDAR), WitMotion WT901 (IMU), u-blox M9N (GPS) |
+| Vehicle control unit | Raspberry Pi 4 |
+| Low-level sensing | 8 × HC-SR04 ultrasonic (5 V echo through 1k/2k dividers), DHT11 temperature and humidity |
+| Driver interface | RC522 NFC reader, addressable LED strip, buzzer |
+| Actuation safety | Active-low relays for motor interlock and reverse |
+| Network | Router linking both computers over Ethernet |
+
+### Software
+
+- **ROS 2 Jazzy** workspace with one package per subsystem, so each part can be tested on its own
+- **TF2** transform tree rooted at `base_link` for every sensor
+- **Safety state machine** on the Raspberry Pi driving the relays, LEDs and buzzer
+- **Dashboard** for live camera, sensor and system status
+- **Gazebo Harmonic** simulation (see below)
+
+---
+
+## Development
+
+### Prototype 1: frame design
+
+A scaled model of the tubular frame, used for stress and load checks and for team design
+reviews. The tubular frame was chosen over ladder and monocoque options.
+
+<!-- IMAGE: SolidWorks render or photo of the frame scale model -->
+<img src="images/prototype1-frame.png" alt="Prototype 1 frame" width="560">
+
+### Prototype 2: electrical and sensing integration
+
+The full power, computing and sensor backbone: the Jetson and Raspberry Pi split, the
+sensor suite, the safety relays and the emergency stop.
+
+<!-- IMAGE: photo of the electronics on the buggy, or the wiring schematic -->
+<img src="images/prototype2-electronics.jpg" alt="Prototype 2 electronics" width="560">
+
+---
+
+## Simulation
+
+A Gazebo Harmonic package models the buggy with its LiDAR, ZED 2i, IMU and GPS at their
+real mounting points. Simulated topics use the **same names as the real sensors**, so the
+recording and analysis tools run unchanged on simulated and real data.
+
+Two test scenes:
+
+- **LiDAR test row:** five obstacles (box, cone, 2 cm and 5 cm poles, a person) at
+  1–5 m. A detector node filters the scan with a voxel grid and reports, for each
+  obstacle, the true and measured distance and whether it was detected.
+- **Camera-mode test:** a 60 × 60 cm board at 1–10 m in front of the ZED 2i, with a
+  stereo depth-error model so the simulated camera behaves like a real one.
+
+<!-- IMAGE: Gazebo screenshot of the buggy and the test row -->
+<img src="images/gazebo-test-row.png" alt="Gazebo test row" width="720">
+
+```bash
+ros2 launch smart_ev_sim sim.launch.py scene:=targets distance:=3.0 voxel:=0.07
+ros2 launch smart_ev_sim sim.launch.py scene:=board distance:=5.0 camera_mode:=HD1080
+```
+
+---
+
+## Research: camera settings for embedded depth sensing
+
+> *Which ZED 2i camera settings give accurate distances at a usable processing speed on
+> the Jetson?*
+
+A higher resolution may give better depth, but it costs processing time on embedded
+hardware. The study records a board target at 1, 2, 3, 5, 7 and 10 m in two camera
+modes (HD720 and HD1080 at 30 FPS) with all other settings fixed, and compares:
+
+- absolute depth error against tape-measured distance
+- share of missing depth readings on the target
+- actual frame rate and CPU/GPU load on the Jetson
+
+**Status:** test plan and tooling complete; data collection in progress. A paper is in
+preparation. <!-- update when submitted or accepted -->
+
+<!-- IMAGE: results figure once available (fig_combined.png from make_figures.py) -->
+<!-- <img src="images/results.png" alt="Depth error by camera mode" width="720"> -->
+
+### Test pipeline
+
+```mermaid
+flowchart LR
+    A[precheck.sh<br/>Jetson ready?] --> B[camera.sh<br/>set mode]
+    B --> C[record.sh<br/>named clip + load log]
+    C --> D[analyze_depth.py<br/>error, missing %, FPS]
+    D --> E[make_figures.py<br/>IEEE figures + table]
+```
+
+| Tool | What it does |
+|---|---|
+| `precheck.sh` | Checks power mode, ZED SDK and model, camera, disk and clock: OK / WARN / FAIL |
+| `camera.sh` | Starts the ZED 2i in a chosen mode with locked settings |
+| `record.sh` | Records one clip with a consistent name, CPU/GPU log and run-log entry |
+| `analyze_depth.py` | Reads ROS 2 recordings (no ROS needed) and writes per-clip and summary CSVs |
+| `make_figures.py` | Produces IEEE-sized figures, a LaTeX/Word table and key numbers |
+
+---
+
+## Documentation
+
+- 📄 Technical report (IEEE-style references): <!-- link -->
+- 📘 User manual: <!-- link -->
+- 🔌 Wiring schematic (Fritzing): <!-- link or images/schematic.png -->
+
+---
+
+## Skills applied
+
+`ROS 2` · `Gazebo` · `NVIDIA Jetson` · `Raspberry Pi` · `Stereo vision` · `LiDAR` ·
+`Sensor integration` · `Power and safety design` · `Fritzing` · `SolidWorks` ·
+`Python` · `Bash` · `Data analysis` · `Technical writing` · `Research planning`
+
+## What I learned
+
+<!-- write 3–4 lines in your own words, for example: -->
+- Splitting perception and control across two computers keeps safety logic simple and testable.
+- Designing tests before data collection (locked settings, named recordings, scripted
+  analysis) saves days and makes results reproducible.
+- Simulation with the same interfaces as the real hardware lets software work continue
+  when the vehicle is not available.
+
+---
+
+## Team and acknowledgements
+
+Developed with the engineering team at **RQ Science & Technology**, Sharjah, UAE.
+<!-- add team members' names here only with their permission -->
+
+<div align="center">
+
+**Marwa Khaled** · [LinkedIn](https://www.linkedin.com/in/marwa-rashwan-8a5758258) · [GitHub](https://github.com/Marwarashwan)
+
+</div>
+
+
+
+
 
 ## 🧩 Mini Projects
 
