@@ -156,7 +156,7 @@ I designed and built the **Science Box**, an autonomous drilling and sample-coll
 ---
 🎓 **Graduation project** · Canadian University Dubai × RQ Science & Technology
 ## 🦾 Case Study #4: 5-DOF Space Rover Robotic Arm
-**RQ Science & Technology × Canadian University Dubai** · R&D project 🎓 · Gradutation project · Canadian University Dubai × RQ Science & Technology
+**RQ Science & Technology × Canadian University Dubai** · R&D project 
 
 A lab-scale robotic arm for a planetary exploration rover, designed for precise sampling, inspection and safe stowing in a harsh, unpredictable environment.
 
