@@ -8,18 +8,21 @@
 - 📄 Co-author of an IEEE paper · 🏆 winner of two IEEE competitions
 
 
-About me:
-Graduate Electrical Engineer (Fresh) from Canadian University Dubai specializing in Mechatronics, Embedded Systems and Industrial Automation.
+## About me
 
-I enjoy making theory into reality in engineering. As part of my internship at Besomi Electronics, I ordered up an Arduino Opta PLC system, and wrote a Python-based real-time control bridge for a robotics simulation environment, and designed a cross-platform ROS 2 simulation environment (writing it up along the way so it can be handed off cleanly). In a year-long R&D internship with RQ Science & Technology, in collaboration with CUD, I participated in a space exploration rover project with the focus on fault-tolerant systems and precision control in a 5-DOF robotic arm.
+I enjoy turning engineering theory into working systems.
 
-Academically, I have created PLC-based automation systems (traffic light control, conveyor sorting, motor sequencing), designed sensor-driven navigation and sorting systems, and co-authored a published IEEE paper for impedance matching of piezoelectric smart-pavement systems.
+For my **graduation project**, I worked on a 5-DOF robotic arm for a space exploration rover with **RQ Science & Technology** and CUD, focusing on fault-tolerant systems and precision control. I continued at RQ in R&D, now on the Smart EV Explorer.
 
-I also gave Arduino/STEM workshops to 60+ students, was leading cross-functional technical projects with partners such as EGA and Al Ghurair Foundation, and have won two IEEE competitions in the process.
+At **Besomi Electronics**, I configured an Arduino Opta PLC system, wrote a Python real-time control bridge for a robotics simulation, and built a cross-platform ROS 2 simulation environment, documented so it could be handed off cleanly.
 
-Experience: Software programming (Python, C++, Java) | Circuit Design & Signal Processing | PLC programming | SolidWorks | AI/ML basics
+At university, I built PLC automation systems (traffic lights, conveyor sorting, motor sequencing), designed sensor-driven navigation and sorting systems, and co-authored a published **IEEE paper** on impedance matching for piezoelectric smart pavements.
 
-Someone who wants to share hands-on technical skills and a deep interest in addressing real engineering problems to a team that is tackling relevant energy and automation challenges.
+I've also run Arduino/STEM workshops for 60+ students and led technical projects with partners such as **EGA** and **Al Ghurair Foundation**.
+
+**Skills:** Python · C++ · Java · PLC programming · ROS 2 · circuit design & signal processing · SolidWorks · MATLAB · AI/ML basics
+
+🎯 I'm looking to join a team solving real energy and automation challenges.
 
 
 ## ⚡ Case Study #1: Smart Piezoelectric Energy-Harvesting Walkway
